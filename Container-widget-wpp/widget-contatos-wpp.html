@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Widgets Contatos</title>
+
+    <style>
+        :root{
+            --widget-right: 16px;
+            --whats-size: 46px;
+        }
+
+        body{
+            margin:0;
+            min-height:100vh;
+            background:#ececec;
+        }
+
+        /* ================= VLibras ================= */
+        [vw-plugin-wrapper],
+        [vw-access-button],
+        [vw].enabled *,
+        [vw].enabled {
+            animation: none !important;
+            transition: none !important;
+            opacity: 1 !important;
+        }
+
+        [vw-access-button] {
+            position: fixed !important;
+            bottom: 228px !important;
+            right: 18px !important;
+            z-index: 999999 !important;
+        }
+
+        [vw].enabled {
+            position: fixed !important;
+            bottom: 228px !important;
+            right: 18px !important;
+            z-index: 999998 !important;
+            width: auto !important;
+            height: auto !important;
+        }
+
+        [vw].enabled[style] {
+            top: auto !important;
+            bottom: 228px !important;
+            right: 18px !important;
+            left: auto !important;
+            transform: none !important;
+            width: auto !important;
+            height: auto !important;
+            position: fixed !important;
+            z-index: 999998 !important;
+        }
+
+        /* ================= WHATSAPP MEIO ================= */
+        .btn-whatsapp-atendimento{
+            position: fixed;
+            right: var(--widget-right);
+            bottom: 148px;
+            width: var(--whats-size);
+            height: var(--whats-size);
+            z-index: 999999999;
+            display: block;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: transform .25s ease;
+        }
+
+        .btn-whatsapp-atendimento:hover{
+            transform: scale(1.18);
+        }
+
+        .btn-whatsapp-atendimento::after{
+            content:"";
+            position:absolute;
+            top:50%;
+            left:50%;
+            width:52px;
+            height:52px;
+            transform:translate(-50%,-50%);
+            border-radius:50%;
+            background:
+                radial-gradient(circle,
+                    rgba(37,211,102,0.98) 10%,
+                    rgba(37,211,102,0.78) 35%,
+                    rgba(37,211,102,0.44) 62%,
+                    rgba(37,211,102,0.18) 78%,
+                    rgba(37,211,102,0) 100%);
+            filter: blur(15px);
+            z-index: 1;
+            animation: pulseGreen 1.8s ease-in-out infinite;
+            pointer-events:none;
+        }
+
+        .btn-whatsapp-atendimento::before{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:url("https://interno.aquaticaamericanpark.com.br/assets/widget-whatsapp/whatsapp-pd.png") no-repeat center;
+            background-size: contain;
+            z-index:2;
+            animation: floatWhats 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseGreen{
+            0%,100%{
+                transform:translate(-50%,-50%) scale(1);
+                opacity:1;
+            }
+            50%{
+                transform:translate(-50%,-50%) scale(1.22);
+                opacity:1;
+            }
+        }
+
+        @keyframes floatWhats{
+            0%,100%{
+                transform: translateY(0) scale(1);
+            }
+            50%{
+                transform: translateY(-2px) scale(1.02);
+            }
+        }
+
+        /* ================= AQUAGAME ================= */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        .wc_whatsapp_app{
+            position: fixed;
+            z-index: 9999999999;
+            display: flex;
+            align-items: center;
+        }
+
+        .wc_whatsapp_app.right{
+            right: 38px;
+            bottom: 60px;
+        }
+
+        .wc_whatsapp_app::before{
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(0, 86, 223, 0.3);
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: bounceGlow 2s infinite;
+            z-index: 1;
+        }
+
+        @keyframes bounceGlow {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+                box-shadow: 0 0 10px rgba(0, 86, 223, 0.5);
+            }
+            50% {
+                transform: translate(-50%, -60%) scale(1.2);
+                opacity: 0.8;
+                box-shadow: 0 0 20px rgba(0, 86, 223, 0.7);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+                box-shadow: 0 0 10px rgba(0, 86, 223, 0.5);
+            }
+        }
+
+        .wc_whatsapp{
+            position: relative;
+            z-index: 3;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #0056dfd2;
+            box-shadow: 2px 2px 20px 8px rgba(224, 4, 4, 0.2);
+            animation: buttonBounce 2s infinite;
+            transition: transform .25s ease;
+        }
+
+        .wc_whatsapp:hover{
+            transform: scale(1.18);
+        }
+
+        @keyframes buttonBounce {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-5px); }
+            50% { transform: translateY(0); }
+            75% { transform: translateY(-3px); }
+        }
+
+        .wc_whatsapp::before{
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 75px;
+            height: 75px;
+            transform: translate(-50%, -50%);
+            background: url("https://aquagame.aquaticaamericanpark.com.br/ganhe-desconto/assets/Icon.png") no-repeat center;
+            background-size: contain;
+            z-index: 4;
+        }
+
+        .wc_whatsapp_app .particles{
+            position: absolute;
+            left: 50%;
+            bottom: 10px;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wc_whatsapp_app .particles span{
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            opacity: 0;
+            animation: rise 2s infinite ease-out;
+        }
+
+        .wc_whatsapp_app .particles span:nth-child(1) { left: -20px; animation-delay: 0s; background:#ffd700; }
+        .wc_whatsapp_app .particles span:nth-child(2) { left: 10px; animation-delay: 0.3s; background:#ff00ff; }
+        .wc_whatsapp_app .particles span:nth-child(3) { left: -10px; animation-delay: 0.6s; background:#00ffff; }
+        .wc_whatsapp_app .particles span:nth-child(4) { left: 15px; animation-delay: 0.9s; background:#ff69b4; }
+        .wc_whatsapp_app .particles span:nth-child(5) { left: -15px; animation-delay: 1.2s; background:#00ff00; }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-60px) scale(0.5); opacity: 0; }
+        }
+
+        .wc_whatsapp_message{
+            position:absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg,#004FFF,#007CFF,#00dfdf);
+            color:#fff;
+            padding:17px 15px;
+            border-radius:25px;
+            font-family:'Poppins',sans-serif;
+            font-weight: 900;
+            font-size:15px;
+            white-space:nowrap;
+            box-shadow:0 6px 20px rgba(0,0,0,.28);
+            opacity:0;
+            z-index:2;
+        }
+
+        .wc_whatsapp_message::after{
+            content:"";
+            position:absolute;
+            right:-6px;
+            top:50%;
+            width:12px;
+            height:12px;
+            background:#00d2d2;
+            transform:translateY(-50%) rotate(45deg);
+            box-shadow:0 6px 20px rgba(0,0,0,.2);
+        }
+
+        .wc_whatsapp_message.show{
+            animation: slideOut .6s ease-out forwards;
+        }
+
+        .wc_whatsapp_message.hide{
+            animation: slideIn .4s ease-in forwards;
+        }
+
+        @keyframes slideOut{
+            from{
+                opacity:0;
+                transform: translateY(-50%) translateX(0);
+            }
+            to{
+                opacity:1;
+                transform: translateY(-50%) translateX(-56px);
+            }
+        }
+
+        @keyframes slideIn{
+            from{
+                opacity:1;
+                transform: translateY(-50%) translateX(-56px);
+            }
+            to{
+                opacity:0;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= VLibras ================= -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <!-- ================= WHATSAPP MEIO ================= -->
+    <a href="https://wa.me/558008783303?text=Olá! Gostaria de informações sobre ingressos do Aquática American Park."
+       target="_blank"
+       class="btn-whatsapp-atendimento"
+       onclick="setEvent('whatsapp','botao_atendimento')"
+       aria-label="WhatsApp Atendimento">
+    </a>
+
+    <!-- ================= AQUAGAME ================= -->
+    <div class="wc_whatsapp_app right">
+        <div class="wc_whatsapp_message" id="wcMessage">
+            🎮 AquaGame: acesse o canal ➡️
+        </div>
+
+        <a href="https://www.whatsapp.com/channel/0029VbBywWRFSAt1q7AeQP1G"
+           target="_blank"
+           id="wc_whatsapp_link"
+           class="wc_whatsapp"
+           onclick="setEvent('whatsapp','botao_fixo')"
+           aria-label="AquaGame">
+        </a>
+
+        <div class="particles">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+
+        function setEvent(category, action){
+            console.log('Evento registrado:', category, action);
+        }
+
+        window.addEventListener('load', function () {
+            setTimeout(() => {
+                const btn = document.querySelector('[vw-access-button]');
+                const wrapper = document.querySelector('[vw].enabled');
+
+                if (btn && wrapper) {
+                    wrapper.style.width = btn.offsetWidth + 'px';
+                    wrapper.style.height = btn.offsetHeight + 'px';
+                }
+            }, 800);
+
+            const message = document.getElementById('wcMessage');
+
+            if (message) {
+                setTimeout(() => {
+                    message.classList.add('show');
+                }, 300);
+
+                setTimeout(() => {
+                    message.classList.remove('show');
+                    message.classList.add('hide');
+                }, 3500);
+            }
+        });
+    </script>
+
+</body>
+</html>
